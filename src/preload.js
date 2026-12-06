@@ -1,0 +1,1 @@
+// Intentionally minimal preload. The existing PHP web application runs in an isolated renderer.
