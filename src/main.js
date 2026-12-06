@@ -4,7 +4,7 @@ const path = require('path');
 const SUPPORT_URL = process.env.SUPPORT_URL || 'https://qsasa.hyperphp.com/admin/dashboard.php';
 
 // 将 PNG 图标直接内置到主进程，避免 SVG 在 Windows 托盘中无法显示或打包路径丢失。
-const TRAY_ICON_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAqklEQVR42mNgGAUDDBjxSaomv/5PLYtu';
+const TRAY_ICON_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAqklEQVR42mNgGAUDDBjxSaomv/5PLYtuzxVlJNoB1LSYkEOY6Gk5NvOZ6Gk5NnuYBjoRMtHb9+j2sRBSeGuOCMWWqaW8IRwCtLKckDlMtLackHmDJxEOGQegJyhCfKo6AGY4sTTVHQBLSMTSNIkCdMMJ8YdfIhw5DiA1O5FbHzCRW4lQqzJioUQzVaMAV6OR1m3DwZUI6RUKyPYwEdt+p1WzfMA7JqNgwAEAi4xPrLVu+u0AAAAASUVORK5CYII=';
 
 let mainWindow = null;
 let tray = null;
