@@ -3,6 +3,9 @@ const path = require('path');
 
 const SUPPORT_URL = process.env.SUPPORT_URL || 'https://qsasa.hyperphp.com/admin/dashboard.php';
 
+// 将 PNG 图标直接内置到主进程，避免 SVG 在 Windows 托盘中无法显示或打包路径丢失。
+const TRAY_ICON_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAqklEQVR42mNgGAUDDBjxSaomv/5PLYtu';
+
 let mainWindow = null;
 let tray = null;
 let isQuitting = false;
@@ -21,8 +24,12 @@ function showMainWindow() {
 function createTray() {
   if (tray) return;
 
-  const iconPath = path.join(__dirname, 'tray-icon.svg');
-  const icon = nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 });
+  const icon = nativeImage.createFromBuffer(Buffer.from(TRAY_ICON_BASE64, 'base64'));
+  if (icon.isEmpty()) {
+    console.error('QSASA system tray icon could not be loaded.');
+    return;
+  }
+
   tray = new Tray(icon);
   tray.setToolTip('QSASA 客服系统');
 
