@@ -1,0 +1,45 @@
+{
+  "name": "qsasa-customer-service-desktop",
+  "version": "1.0.0",
+  "description": "QSASA 客服系统 Windows 桌面客户端",
+  "main": "src/main.js",
+  "author": "QSASA",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.qsasa.support",
+    "productName": "QSASA客服系统",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "QSASA客服系统-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QSASA客服系统"
+    }
+  }
+}
